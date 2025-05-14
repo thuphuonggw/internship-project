@@ -1,93 +1,205 @@
-# Landing
+## Cấu trúc dự án
 
+Tuân thủ đúng cấu trúc đã định với các thư mục chính như:
 
+- `app/`: Cấu trúc App Router của Next.js cho routing
+- `components/`: Thành phần giao diện
+- `hooks/`: Hook tùy chỉnh
+- `services/`: Service gọi API
+- `stores/`: Quản lý trạng thái
+- `utils/`: Hàm tiện ích
+- `types/`: Định nghĩa kiểu TypeScript
+- `styles/`: CSS và theme
+- `lib/`: Thư viện và tiện ích
+- `config/`: Cấu hình ứng dụng
+- `assets/`: Tài nguyên (hình ảnh, icons)
+- `providers/`: Context provider
+- `context/`: React Context API
 
-## Getting started
+## Quy tắc phát triển
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 1. Cấu trúc API (`/src/app/api`)
+- Tổ chức theo RESTful API với các endpoint riêng biệt.
+- Sử dụng route handler của Next.js 13+.
+- Hỗ trợ các route động (`[id]`) để xử lý tài nguyên cụ thể.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 2. Providers (`/src/providers`)
+- Chứa các Context Provider cho ứng dụng.
+- Quản lý state global như auth, theme, toast.
+- Redux Provider kết nối Redux với React.
 
-## Add your files
+### 3. Config (`/src/config`)
+- Tập trung các cấu hình ứng dụng.
+- Routes định nghĩa đường dẫn để dễ dàng thay đổi.
+- Constants lưu các hằng số toàn cục.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 4. Context (`/src/context`)
+- Định nghĩa các React Context.
+- Tách biệt logic state management khỏi UI.
 
-```
-cd existing_repo
-git remote add origin https://gitlab.wowi.vn/front-end/landing.git
-git branch -M main
-git push -uf origin main
-```
+### 5. Styles mở rộng (`/src/styles`)
+- Tổ chức CSS theo mục đích sử dụng:
+  - `Variables`: chứa các CSS variables.
+  - `Animations`: chứa các định nghĩa animation.
 
-## Integrate with your tools
+### 6. Types mở rộng (`/src/types`)
+- Cấu trúc đầy đủ cho tất cả model dữ liệu.
+- Định nghĩa interface cho API request/response.
+- Type Redux cho các state, action.
 
-- [ ] [Set up project integrations](https://gitlab.wowi.vn/front-end/landing/-/settings/integrations)
+### 7. Components (`/src/components`)
+- Tách riêng các component có thể tái sử dụng.
+- Mỗi component có logic riêng biệt.
 
-## Collaborate with your team
+### 8. Group Routes (`/src/app/(group)`)
+- Nhóm các route có cùng layout.
+- Tối ưu hiệu suất và UX nhất quán.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 9. Test Configs
+- Jest cho unit testing.
+- Playwright cho end-to-end testing.
+- Chạy lệnh `npm test` để thực hiện unit test.
+- Đảm bảo đạt ít nhất 80% code coverage.
 
-## Test and Deploy
+### 10. Gọi API
+- Sử dụng `axiosInstances` đã được cấu hình sẵn để gọi API backend.
+- Gọi API route của Next.js bằng `fetch`.
+- Với các yêu cầu bảo mật, gọi thông qua API của Next.js bằng các services để tương tác với API backend.
+- Với các yêu cầu ít bảo mật, có thể gọi trực tiếp API backend.
 
-Use the built-in continuous integration in GitLab.
+### Khi nào nên gọi API ở client và server
+- **Client**:
+  - Dùng cho các tác vụ tương tác trực tiếp với người dùng (ví dụ: cập nhật dữ liệu theo thời gian thực).
+  - Giảm tải cho server và cải thiện hiệu suất nếu không cần bảo mật cao.
+  
+- **Server**:
+  - Dùng cho các tác vụ cần bảo mật, xử lý dữ liệu quan trọng hoặc kết nối với cơ sở dữ liệu.
+  - Giảm nguy cơ lộ thông tin nhạy cảm trên client.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Khi nào nên gọi API từ backend vòng qua API route của Next.js
+- Dùng khi cần bảo mật dữ liệu hoặc logic xử lý phức tạp.
+- Dùng để che giấu endpoint backend và xử lý xác thực.
+- Dùng để đồng bộ dữ liệu hoặc thực hiện các tác vụ cron job.
 
-***
+### 11. Sử dụng Assets
+- Lưu trữ hình ảnh tĩnh và icons trong thư mục `assets/`.
+- Ưu tiên tối ưu kích thước và định dạng ảnh (WebP, AVIF).
+- Sử dụng tên tệp có ý nghĩa, viết thường và phân tách bằng dấu gạch ngang.
 
-# Editing this README
+### 12. Sử dụng Public
+- Các tệp dùng cho SEO hoặc favicon nên đặt trong `public/`.
+- Lưu trữ hình ảnh tĩnh dùng chung, không qua xử lý của Webpack.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 13. Chạy ESLint
+- Sử dụng ESLint để kiểm tra và định dạng mã nguồn.
+- Chạy lệnh `npm run lint` trước khi commit để đảm bảo mã sạch.
 
-## Suggestions for a good README
+# Cấu Trúc Dự Án
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+├── src/                                   # Thư mục mã nguồn chính
+│   ├── app/                               # Cấu trúc App Router
+│   │   ├── (main)/                        # Nhóm route chính
+│   │   │   ├── layout.tsx                 # Layout chính
+│   │   │   └── page.tsx                   # Trang chủ
+│   │   ├── api/                           # Route API
+│   │   │   └── route.ts                   # Định nghĩa endpoint API
+│   │   ├── (auth)/                        # Route xác thực
+│   │   │   ├── layout.tsx                 # Layout xác thực
+│   │   │   ├── login/                     # Route đăng nhập
+│   │   │   │   └── page.tsx               # Trang đăng nhập
+│   │   │   └── register/                  # Route đăng ký
+│   │   │       └── page.tsx               # Trang đăng ký
+│   │   └── dashboard/                     # Route bảng điều khiển
+│   │       ├── layout.tsx                 # Layout dashboard
+│   │       ├── page.tsx                   # Trang tổng quan
+│   │       ├── transactions/              # Quản lý giao dịch
+│   │       │   ├── page.tsx               # Danh sách giao dịch
+│   │       │   └── [id]/                  # Chi tiết giao dịch
+│   │       │       └── page.tsx           # Trang chi tiết giao dịch
+│   │       ├── wallet/                    # Quản lý ví
+│   │       │   ├── page.tsx               # Tổng quan ví
+│   │       │   └── transfer/              # Chuyển tiền
+│   │       │       └── page.tsx           # Trang chuyển tiền
+│   │       └── profile/                   # Hồ sơ người dùng
+│   │           └── page.tsx               # Trang hồ sơ
+│   │
+│   ├── assets/                            # Thư mục tài nguyên
+│   │   ├── images/                        # Hình ảnh giao diện
+│   │   └── icons/                         # Biểu tượng giao diện
+│   │
+│   ├── components/                        # Thành phần dùng chung
+│   │   ├── ui/                            # Thành phần UI (nút, form, modal...)
+│   │   ├── layout/                        # Thành phần layout (header, footer...)
+│   │   └── pages/                         # Thành phần dành riêng cho từng trang
+│   │       ├── home/                      # Thành phần trang chủ
+│   │       ├── login/                     # Thành phần trang đăng nhập
+│   │       ├── dashboard/                 # Thành phần dashboard
+│   │       ├── wallet/                    # Thành phần quản lý ví
+│   │       └── transactions/              # Thành phần quản lý giao dịch
+│   │
+│   ├── hooks/                             # Hook tùy chỉnh
+│   │   ├── useAuth.ts                     # Hook xác thực
+│   │   ├── useToast.ts                    # Hook thông báo
+│   │   ├── useTheme.ts                    # Hook quản lý giao diện
+│   │   └── useWallet.ts                   # Hook tương tác ví blockchain
+│   │
+│   ├── lib/                               # Thư viện và tiện ích
+│   │   ├── api.ts                         # Cấu hình client API
+│   │   ├── auth.ts                        # Hàm xác thực
+│   │   ├── blockchain.ts                  # Tương tác blockchain
+│   │   └── validation.ts                  # Xác thực dữ liệu form
+│   │
+│   ├── middleware.ts                      # Middleware kiểm soát truy cập
+│   │
+│   ├── services/                          # Các service giao tiếp API
+│   │   ├── authService.ts                 # Service xác thực
+│   │   ├── userService.ts                 # Service quản lý người dùng
+│   │   ├── walletService.ts               # Service quản lý ví
+│   │   └── transactionService.ts          # Service giao dịch
+│   │
+│   ├── stores/                            # Quản lý trạng thái
+│   │   └── redux/                         # Cấu hình Redux Toolkit
+│   │       ├── store.ts                   # Cấu hình store
+│   │       ├── hooks.ts                   # Hook Redux tùy chỉnh
+│   │       └── slices/                    # Redux slices
+│   │           ├── authSlice.ts           # Trạng thái xác thực
+│   │           ├── userSlice.ts           # Trạng thái người dùng
+│   │           ├── walletSlice.ts         # Trạng thái ví
+│   │           └── transactionSlice.ts    # Trạng thái giao dịch
+│   │
+│   ├── styles/                            # Định dạng giao diện
+│   │   ├── globals.css                    # CSS toàn cục
+│   │   └── themes/                        # Các chủ đề
+│   │       ├── dark.css                   # Chế độ tối
+│   │       └── light.css                  # Chế độ sáng
+│   │
+│   ├── types/                             # Định nghĩa kiểu TypeScript
+│   │   ├── index.ts                       # Export tất cả types
+│   │   ├── auth.ts                        # Type xác thực
+│   │   ├── user.ts                        # Type người dùng
+│   │   ├── wallet.ts                      # Type ví
+│   │   └── transaction.ts                 # Type giao dịch
+│   │
+│   └── utils/                             # Hàm tiện ích
+│       ├── format.ts                      # Định dạng dữ liệu (ngày, tiền tệ)
+│       ├── crypto.ts                      # Mã hóa, băm
+│       └── validation.ts                  # Kiểm tra dữ liệu
+│
+├── public/                                # File tĩnh
+│   ├── favicon.ico                        # Biểu tượng trang
+│   ├── robots.txt                         # File robots
+│   └── images/                            # Hình ảnh tĩnh
+│       ├── logo.png                       # Logo ứng dụng
+│       └── background.jpg                 # Hình nền
+│
+├── .env.local                             # Biến môi trường local
+├── .env.development                       # Biến môi trường development
+├── .env.production                        # Biến môi trường production
+│
+├── .gitignore                             # Cấu hình Git Ignore
+├── package.json                           # Phụ thuộc và scripts
+├── next.config.js                         # Cấu hình Next.js
+├── postcss.config.js                      # Cấu hình PostCSS
+├── tailwind.config.js                     # Cấu hình TailwindCSS
+├── tsconfig.json                          # Cấu hình TypeScript
+└── README.md                              # Tài liệu dự án
