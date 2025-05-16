@@ -74,3 +74,182 @@
     @apply bg-background text-foreground;
   }
 }
+
+.footer {
+  background-color: #f7f6f6; 
+  padding: 48px; 
+  border-radius: 15px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  width: 71.15%;
+  height: auto; 
+  margin: auto;
+  margin-bottom: 120px;
+}
+
+.container-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  fill: #8f8e8e;
+}
+
+.logo-footer a {
+  display: inline-block;
+}
+
+.logo-footer svg {
+  width: 100px;
+  height: 30px;
+}
+
+.logo-des {
+  font-size: 10px; 
+  color: color(display-p3 0.715 0.715 0.715);
+  margin: 32px 0 0; 
+  width: 433px;
+  height: 60px;
+}
+
+.container-footer-list {
+  display: flex;
+  gap: 70px; 
+  flex-wrap: wrap;
+}
+
+.container-footer-list li {
+  list-style-type: none;
+}
+
+.resources,
+.developers,
+.company {
+  font-size: 14px; 
+  font-weight: bold; 
+  color: color(display-p3 0.1255 0.1137 0.1137);
+  font-family: "FT Regola Neue", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 14.7px;
+  width: 99.04px;
+}
+
+.resources-container,
+.dev-container,
+.company-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0px 0px;
+}
+
+.resources-container a,
+.dev-container a,
+.company-container a {
+  text-decoration: none; 
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; 
+  color: color(display-p3 0.5608 0.5569 0.5569);
+  transition: color 0.3s ease;
+}
+
+.resources-container a:hover,
+.dev-container a:hover,
+.company-container a:hover {
+  color: #000;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin: 104px 0px 0px;
+}
+
+.social svg {
+  width: 19.8px;
+  height: 22px;
+  fill: #8f8e8e; 
+  transition: fill 0.3s ease;
+}
+
+.social a:hover svg {
+  fill: #000; 
+}
+
+.icon-social {
+  position: relative;
+  display: inline-block;
+}
+
+.icon-social svg {
+  transition: opacity 0.3s ease;
+  top: 0;
+  left: 0;
+}
+.icon-social :hover {
+  fill: #000;
+}
+
+@media (max-width: 420px) {
+  .footer {
+    width: 90%; /* Tăng chiều rộng để tận dụng không gian */
+    padding: 16px; /* Giảm padding để tiết kiệm không gian */
+    margin-bottom: 40px; /* Giảm margin-bottom */
+    border-radius: 10px; /* Giảm độ bo góc */
+  }
+
+  .container-footer {
+    flex-direction: column; /* Chuyển bố cục thành dọc */
+    gap: 20px; /* Tăng khoảng cách giữa các phần tử */
+  }
+
+  .logo-footer svg {
+    width: 60px; /* Giảm kích thước logo */
+    height: 18px;
+  }
+
+  .logo-des {
+    font-size: 10px; /* Giữ font-size nhỏ để phù hợp */
+    width: 100%; /* Chiều rộng full để không bị cắt */
+    height: auto; /* Chiều cao tự động */
+    margin: 16px 0 0; /* Giảm margin-top */
+  }
+
+  .container-footer-list {
+    gap: 20px; /* Giảm khoảng cách giữa các mục */
+  }
+
+  .resources,
+  .developers,
+  .company {
+    font-size: 14px; 
+    width: 100%; 
+    height: auto; 
+  }
+
+  .resources-container,
+  .dev-container,
+  .company-container {
+    margin: 8px 0 0; 
+    gap: 5px; 
+  }
+
+  .resources-container a,
+  .dev-container a,
+  .company-container a {
+    font-size: 12px; 
+  }
+
+  .social {
+    margin: 20px 0 0;
+    gap: 15px; 
+    justify-content: center; 
+  }
+
+  .social svg {
+    width: 20px;
+    height: 20px;
+  }
+}
